@@ -10,7 +10,7 @@ cd stfw/src/bin
 ./install
 
 # PATHを通す
-ln -s /usr/local/bin/stfw $(pwd)/stfw
+ln -s $(pwd)/stfw /usr/local/bin/stfw
 stfw --help
 
 # stfw project作成
