@@ -17,10 +17,10 @@ stfw --help
 mkdir /tmp/proj
 cd /tmp/proj
 stfw init
-cd scenario/sample
 
 # digdag local modeで動作確認
-path_digdag=/path/to/clone/src/modules/digdag
+cd scenario/sample
+path_digdag=/tmp/stfw/src/modules/digdag
 ${path_digdag} run scenario.dig --rerun -p stfw_scenario_dir="$(pwd)”
 
 # digdag server起動
