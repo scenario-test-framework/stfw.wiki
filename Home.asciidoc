@@ -1,0 +1,93 @@
+== feature/bugfix ワークフロー
+
+=== topicブランチ追加
+
+[format="csv", options="header"]
+|===
+from, to
+master, topic_name
+|===
+
+=== ソース更新
+. ソース更新
+. UT
+    ```
+    build/product/build.sh
+    ```
+
+=== docs更新
+. ドキュメント更新
+. UT
+    ```
+    build/docs/build.sh
+    ```
+
+=== PullRequest作成
+. commit & push
+. PullRequest作成
+
+[format="csv", options="header"]
+|===
+from, to
+topic_name, master
+|===
+
+
+=== CI: PullRequest Created
+* 対象
+** topic_nameブランチ
+* 処理内容
+.. build/product/build.sh
+.. build/docs/build.sh
+
+=== PullRequestレビュー
+* 作業内容
+.. travisの成功通知を受けて、レビュー
+.. PullRequestマージ
+
+=== CI: PullRequest Merged
+* 対象
+** masterブランチ
+* 処理内容
+.. build/product/build.sh
+.. build/docs/build.sh
+
+
+== releaseワークフロー
+
+=== release準備
+
+```
+#必要なfeture/bugfixが揃ったら手動で実行
+git checkout master
+git pull
+build/release/prepare.sh
+```
+
+* 処理内容
+.. build/product/build.sh
+.. build/docs/build.sh
+.. VERSION から -SNAPSHOT を除去 & push
+.. VERSION tag作成 & push
+
+=== CI: tag_pushed
+* 対象
+** release prepare で pushした、tagのコミットハッシュ
+* 処理内容
+.. buildステージ
+... build/product/build.sh
+... build/docs/build.sh
+.. publishステージ
+... build/product/publish.sh
+**** 処理内容
+..... build結果のproductをbintrayに公開
+... build/docs/publish.sh
+**** 処理内容
+..... build結果のdocsをgh-pagesに公開
+.. postステージ
+... build/release/post.sh
+**** 対象
+***** masterブランチ
+**** 処理内容
+..... VERSION のマイナーバージョンをインクリメント & -SNAPSHOT を追加
+..... push
